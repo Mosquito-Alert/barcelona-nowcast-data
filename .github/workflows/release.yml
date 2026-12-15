@@ -1,0 +1,30 @@
+name: "release"
+
+# Creates a GitHub release whenever a tag starting with "v" is pushed. Once this repository is switched on at
+# zenodo.org/account/settings/github, Zenodo archives each release and gives it a DOI. No tag is pushed until
+# the dataset's record is settled; the daily publishing never pushes tags.
+#
+# `permissions: contents: write` is needed: a repository created after GitHub's 2023 change of defaults gives
+# the workflow's token read-only access, and creating a release fails without it.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Every estimate published by the Barcelona mosquito nowcast up to this release."
