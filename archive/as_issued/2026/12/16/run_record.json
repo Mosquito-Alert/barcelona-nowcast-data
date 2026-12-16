@@ -1,0 +1,334 @@
+{
+  "issue_date": "2026-12-16",
+  "asof_date": "2026-12-10",
+  "target_dates": "2026-12-10",
+  "inputs_last_day": [
+    {
+      "source": "trs_daily",
+      "last_day": "2026-12-10"
+    },
+    {
+      "source": "smart_trap_events",
+      "last_day": "2026-12-16"
+    },
+    {
+      "source": "malert_reports",
+      "last_day": "2026-11-20"
+    },
+    {
+      "source": "era5_processed",
+      "last_day": "2026-12-11"
+    },
+    {
+      "source": "seas5_forecast",
+      "last_day": "2026-12-01"
+    },
+    {
+      "source": "bg_trap_data",
+      "last_day": "2025-01-18"
+    }
+  ],
+  "pulls": {
+    "issue_date": "2026-12-16",
+    "asof_date": "2026-12-10",
+    "inputs_last_day": {
+      "effort": "2026-12-15",
+      "smart_traps": "2026-12-16"
+    },
+    "smart_trap_devices": {
+      "accepted": [
+        "ASPB 1",
+        "ASPB 2",
+        "ASPB 3",
+        "ASPB 4",
+        "ASPB 5",
+        "ASPB 6",
+        "ASPB 6 (Zoo 4x4)",
+        "ASPB 7",
+        "ASPB 7  (Pedralbes 4x4)",
+        "ASPB-025",
+        "ASPB-026",
+        "ASPB-027",
+        "ASPB-028",
+        "ASPB-029",
+        "ASPB-030",
+        "ASPB-031",
+        "ASPB-032",
+        "ASPB-035",
+        "ASPB-037",
+        "ASPB-038",
+        "ASPB-039",
+        "ASPB-041"
+      ],
+      "left_out": [
+        "AA-243 (DemoMOBVEC)",
+        "AA-244 (DemoMOBVEC)",
+        "AA-246 (DemoMOBVEC)",
+        "AA-289 (DemoMOBVECwifi)"
+      ]
+    },
+    "pulls": [
+      {
+        "source": "era5",
+        "ok": true,
+        "status_download": 0,
+        "status_process": 0,
+        "requested_from": "2026-12-01",
+        "last_day_before": "2026-12-09",
+        "last_day": "2026-12-10",
+        "seconds": 208.1,
+        "logs": [
+          "logs/ops/pull_era5_download_20261216_070150.log",
+          "logs/ops/pull_era5_process_20261216_070453.log"
+        ],
+        "note": ""
+      },
+      {
+        "source": "mosquito_alert",
+        "ok": true,
+        "status": 0,
+        "rows": 2336,
+        "seconds": 38.2,
+        "log": "logs/ops/pull_mosquito_alert_20261216_070513.log",
+        "note": ""
+      },
+      {
+        "source": "smart_traps",
+        "ok": true,
+        "events_before": 429258,
+        "events_after": 429414,
+        "last_day": "2026-12-16",
+        "seconds": 52.5,
+        "note": ""
+      },
+      {
+        "source": "effort",
+        "ok": true,
+        "last_date": "2026-12-15",
+        "version": "10.5281_zenodo.25267673",
+        "md5": "3fdc1e7b9df42581232f962f1ec547a4",
+        "seconds": 14.6,
+        "note": ""
+      }
+    ],
+    "gate": [
+      {
+        "check": "weather",
+        "status": "OK",
+        "note": "as-of date 2026-12-10, 6 days before the run"
+      },
+      {
+        "check": "effort",
+        "status": "OK",
+        "note": "sampling effort to 2026-12-15"
+      },
+      {
+        "check": "download mosquito_alert",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download era5",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download effort",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download smart_traps",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "smart traps",
+        "status": "OK",
+        "note": "last event 2026-12-16"
+      },
+      {
+        "check": "smart-trap devices",
+        "status": "OK",
+        "note": "22 device names accepted, 4 left out as listed in st_excluded_devices"
+      }
+    ]
+  },
+  "code": {
+    "commit": "032c02f5d53f6e268c44cc59dd185e46fb1fc681",
+    "dirty": false
+  },
+  "settings": {
+    "ndraws": 250,
+    "window_days": 7,
+    "points_per_barri": 300,
+    "points_seed": 20261210,
+    "cells_year": 2026,
+    "year_terms": "not predicted with, as in the article",
+    "season_climatology": {
+      "file": "data/ops/season_climatology_run13.csv",
+      "sha256": "29763225575b9f6627a2ff53fc5ed941bbe06f436b60e8b43f61ebc601f2fffb"
+    }
+  },
+  "models": {
+    "smart_traps": {
+      "kind": "INLA",
+      "mlik": -41428.1430729617,
+      "fixed": [
+        {
+          "term": "(Intercept)",
+          "mean": -6.45588725916788,
+          "sd": 0.329599170832324
+        },
+        {
+          "term": "wind_z",
+          "mean": -0.10171198260878,
+          "sd": 0.012151144735344
+        },
+        {
+          "term": "rh_dm_z",
+          "mean": -0.1025588227924,
+          "sd": 0.012025556797613
+        },
+        {
+          "term": "rh_monthly_z",
+          "mean": 0.260975300524862,
+          "sd": 0.0157264817693486
+        }
+      ],
+      "hyper": [
+        {
+          "term": "size for the nbinomial observations (1/overdispersion)",
+          "mean": 1.31824367713368,
+          "sd": 0.0524766742896804
+        },
+        {
+          "term": "Precision for temp_grp",
+          "mean": 2.99752475248897,
+          "sd": 1.56552224892193
+        },
+        {
+          "term": "Precision for zt_grp",
+          "mean": 0.204796461387933,
+          "sd": 0.05086176390794
+        },
+        {
+          "term": "Precision for woy",
+          "mean": 0.493510422142959,
+          "sd": 0.165501615333122
+        },
+        {
+          "term": "Precision for trap_idx",
+          "mean": 1.39585613516162,
+          "sd": 0.739223587468662
+        },
+        {
+          "term": "Precision for ty_idx",
+          "mean": 1.39288529232967,
+          "sd": 0.413731734475333
+        }
+      ],
+      "waic": 81932.1284505259
+    },
+    "presence": {
+      "kind": "INLA",
+      "mlik": -1861.4632994518,
+      "fixed": [
+        {
+          "term": "(Intercept)",
+          "mean": -3.61207672009006,
+          "sd": 0.316788405490041
+        },
+        {
+          "term": "st_z",
+          "mean": 0.812816857618204,
+          "sd": 0.0434705615398383
+        },
+        {
+          "term": "dgr_z",
+          "mean": -0.345376690684627,
+          "sd": 0.115232893889488
+        }
+      ],
+      "hyper": [
+        {
+          "term": "Precision for code_2018",
+          "mean": 1.26388073700923,
+          "sd": 0.712280653948842
+        },
+        {
+          "term": "Precision for node1",
+          "mean": 0.479016626770632,
+          "sd": 0.0806133438497722
+        },
+        {
+          "term": "Phi for node1",
+          "mean": 0.500559832959399,
+          "sd": 0.147244430711682
+        },
+        {
+          "term": "Precision for yr1",
+          "mean": 3.33008420630866,
+          "sd": 1.57425607017035
+        },
+        {
+          "term": "Precision for kidx",
+          "mean": 3.35360935163729,
+          "sd": 1.32846681443882
+        }
+      ],
+      "waic": 4450.79583890481
+    },
+    "counts": {
+      "kind": "brms",
+      "nobs": 2079,
+      "fixed": [
+        {
+          "term": "Intercept",
+          "mean": 1.357784241625,
+          "sd": 0.157013752274672
+        },
+        {
+          "term": "shape_Intercept",
+          "mean": 1.04571417425,
+          "sd": 0.164673715702392
+        },
+        {
+          "term": "zi_Intercept",
+          "mean": -2.34654210875,
+          "sd": 0.153687703003274
+        },
+        {
+          "term": "trapping_effort_z",
+          "mean": 0.5870727705,
+          "sd": 0.0426290831441288
+        },
+        {
+          "term": "trapping_effort_z2",
+          "mean": -0.047471410125,
+          "sd": 0.00630196302170826
+        },
+        {
+          "term": "zi_st_log_z",
+          "mean": -1.4751647175,
+          "sd": 0.102958437351064
+        },
+        {
+          "term": "memean_ma_eta_zmean_ma_eta_sd_z",
+          "mean": 1.155925250875,
+          "sd": 0.079738069033355
+        }
+      ],
+      "rhat_max": 1.00948973529046,
+      "divergent": 0
+    }
+  },
+  "software": {
+    "R": "R version 4.5.2 (2025-10-31)",
+    "INLA": "24.12.11",
+    "brms": "2.22.0",
+    "cmdstanr": "0.8.1",
+    "targets": "1.11.3",
+    "data.table": "1.18.2.1"
+  }
+}

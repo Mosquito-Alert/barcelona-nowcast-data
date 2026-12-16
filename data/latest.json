@@ -1,27 +1,27 @@
 {
-  "issue_date": "2026-12-15",
-  "last_day": "2026-12-09",
+  "issue_date": "2026-12-16",
+  "last_day": "2026-12-10",
   "days_in_issue": 1,
   "years": [2026],
   "inputs": {
-    "weather": "2026-12-09",
+    "weather": "2026-12-10",
     "mosquito_alert_reports": "2026-11-20",
-    "smart_traps": "2026-12-15",
-    "sampling_effort": "2026-12-14"
+    "smart_traps": "2026-12-16",
+    "sampling_effort": "2026-12-15"
   },
   "city": {
-    "date": "2026-12-09",
-    "catch_mean": 0.113,
-    "catch_q05": 0.07125,
-    "catch_q95": 0.1732,
-    "presence_mean": 0.04852,
-    "presence_q05": 0.04098,
-    "presence_q95": 0.05678
+    "date": "2026-12-10",
+    "catch_mean": 0.09845,
+    "catch_q05": 0.05676,
+    "catch_q95": 0.1483,
+    "presence_mean": 0.0476,
+    "presence_q05": 0.03958,
+    "presence_q95": 0.05652
   },
   "season": {
     "year": 2026,
     "first_day": "2026-01-01",
-    "last_day": "2026-12-09",
+    "last_day": "2026-12-10",
     "complete": true,
     "provisional": false,
     "basis": "issued",
