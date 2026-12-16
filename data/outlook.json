@@ -1,0 +1,32 @@
+{
+  "month": "2026-12",
+  "issued": "2026-12-14",
+  "models_as_of": "2026-12-08",
+  "season_year": 2027,
+  "first_day": "2026-12-09",
+  "last_day": "2027-06-29",
+  "seas5": {
+    "start": "2026-12-01",
+    "members": 51,
+    "days_used": 180,
+    "last_day_used": "2027-05-29"
+  },
+  "season": {
+    "start": "2027-05-01",
+    "started": false,
+    "start_q05": "2027-04-25",
+    "start_q95": "2027-05-13",
+    "start_min": "2027-04-22",
+    "start_max": "2027-05-15",
+    "members_with_start": 51,
+    "typical_start": "2027-04-29",
+    "last_year": 2026,
+    "last_year_start": "2026-04-16"
+  },
+  "typical_year": {
+    "years": "2018-2025"
+  },
+  "folder": "archive/outlooks/2026-12/",
+  "figure": "archive/outlooks/2026-12/outlook.png",
+  "outlooks": ["2026-12"]
+}

@@ -11,7 +11,14 @@ The estimates come from the models of the article *Nowcasting, Hindcasting, and 
 Mosquitoes for Public Health Decision-Making* (Palmer et al., submitted), run every morning on the newest data:
 the counts of Internet-connected smart traps, the citizen-science reports of Mosquito Alert, and the ERA5-Land
 weather record. Collections from BG-Sentinel traps (2018, and 2020 to 2025) calibrate the expected catch. The
-estimates end about six days before the day they are published, as the weather record does.
+estimates end about six days before the day they are published, as the weather record does. The days after
+that, up to the day before publication, are given as provisional estimates, made with the weather of ECMWF's
+operational forecast model (IFS) adjusted to ERA5-Land. Each morning's issue replaces the provisional days of
+the day before, and they never enter the series.
+
+Once a month, a seasonal outlook runs the same models forward on ECMWF's seasonal weather forecast (SEAS5), week
+by week for the coming months. The outlooks are experimental: they are not yet ready for operational decisions,
+and how well they forecast the season is being checked month by month.
 
 ## The files
 
@@ -22,13 +29,19 @@ significant digits; the archive keeps them as published.
 |---|---|
 | `data/series_citywide.csv` | The citywide estimates of every day as first published: the expected catch per trap-day and the probability of presence, each with its 90% interval (`_q05`, `_q95`), and the day each was published (`issue_date`). |
 | `data/series_barris_YYYY.csv` | The same for each neighbourhood (`barri`: the city's two-digit code), one file per year. |
+| `data/provisional_citywide.csv` | The provisional days of the newest issue, citywide: the days after the last day of the series, up to the day before publication, with the same columns. Replaced every morning. |
+| `data/provisional_barris.csv` | The same for each neighbourhood. |
 | `data/season.csv` | The season as each morning's issue saw it: start, end, peak and threshold, by the article's rule. |
 | `data/cells_400m_YYYY.csv` | The 400 m cells of a year: the probability of presence with its 90% interval, from the newest fit of that year. |
 | `data/geo/barris.geojson` | The neighbourhoods' outlines, from the city's open data (simplified), with their districts. |
 | `data/geo/cells_400m.geojson` | The outlines of the 400 m cells (`grid_ID`). |
 | `data/runs.csv` | One line for each morning's run: when it started and what it did. |
 | `data/latest.json` | The newest issue at a glance. |
-| `archive/as_issued/YYYY/MM/DD/` | Every morning's issue exactly as published, never revised: the new days of the city's and the neighbourhoods' series, the season, the 400 m cells, the run's record (the newest data of each source, the models' summaries, the software) and checksums (`SHA256SUMS`). |
+| `data/outlook_citywide.csv` | The newest seasonal outlook, citywide, week by week (each row is the mean of the 7 days ending on its `date`): the expected catch and the probability of presence, with the models' 90% interval (`_q05`, `_q95`) and the range of 90% of the weather scenarios (`_w05`, `_w95`); `days_seas5` counts the days of the week covered by ECMWF's forecast. |
+| `data/outlook_typical_year.csv` | The typical year shown with the outlook: for each day, the median expected catch of past seasons, as a mean over 7 days. |
+| `data/outlook.json` | The newest outlook at a glance: when it was issued, the forecast it comes from, and the season's start in the outlook, in the typical year and in the last season. |
+| `archive/as_issued/YYYY/MM/DD/` | Every morning's issue exactly as published, never revised: the new days of the city's and the neighbourhoods' series, the provisional days (`provisional_citywide.csv`, `provisional_barris.csv`), the season, the 400 m cells, the run's record (the newest data of each source, the models' summaries, the software) and checksums (`SHA256SUMS`). |
+| `archive/outlooks/YYYY-MM/` | Every seasonal outlook exactly as issued, never revised: the citywide and neighbourhood tables, each weather scenario's citywide curve and the smart-trap signal under it, the season's start in each scenario, the outlook's record and checksums. |
 
 Each day's estimate is kept as it was first published: later data do not revise it. That makes it possible to
 check the nowcasts against what happened with exactly what was known each morning.
@@ -43,8 +56,10 @@ while the season is in progress.
 
 The files are under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 licence (`LICENSE`). The weather behind the estimates is ERA5-Land, from the Copernicus Climate Change Service
-(the estimates contain modified Copernicus Climate Change Service information); the neighbourhoods' outlines
-are from the city of Barcelona's open data.
+(the estimates contain modified Copernicus Climate Change Service information). The weather of the provisional
+days is ECMWF's IFS model (ECMWF, CC BY 4.0), from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). The
+seasonal outlooks use ECMWF's seasonal forecast SEAS5, from the Copernicus Climate Change Service. The
+neighbourhoods' outlines are from the city of Barcelona's open data.
 
 ## How to cite
 

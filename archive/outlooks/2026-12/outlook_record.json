@@ -1,0 +1,77 @@
+{
+  "product": "seasonal outlook",
+  "issued": "2026-12-14 19:50:16 CET",
+  "models_as_of": "2026-12-08",
+  "first_day": "2026-12-09",
+  "last_day": "2027-06-29",
+  "seas5": {
+    "file": "seasonal_ecmwf51_2026_12.csv.gz",
+    "sha256": "f3c96f25c9ec1eebb0dd3b9ba020c8aabfee466f162a75ba9c8f590a092db651",
+    "start": "2026-12-01",
+    "members": 51,
+    "days_used": 180,
+    "last_day_used": "2027-05-29"
+  },
+  "climatology": {
+    "file": "data/ops/season_climatology_run13.csv",
+    "sha256": "29763225575b9f6627a2ff53fc5ed941bbe06f436b60e8b43f61ebc601f2fffb"
+  },
+  "settings": {
+    "ndraws": 250,
+    "member_per_barri": 14,
+    "member_ndraws": 100,
+    "workers": 7
+  },
+  "points": {
+    "main": 21899,
+    "members": 1022
+  },
+  "store_inputs": {
+    "BG_MODEL_MAIN": {
+      "built": "2026-12-14 08:16:24",
+      "bytes": 438395021
+    },
+    "end_date": {
+      "built": "2026-12-14 07:08:18",
+      "bytes": 81
+    },
+    "era5_bcn_hourly": {
+      "built": "2026-12-14 07:09:18",
+      "bytes": 3074206
+    },
+    "MA_daily_total": {
+      "built": "2026-12-14 07:19:08",
+      "bytes": 4871
+    },
+    "MA_MODEL_MAIN": {
+      "built": "2026-12-14 07:55:19",
+      "bytes": 122860377
+    },
+    "ops_points": {
+      "built": "2026-12-14 07:53:39",
+      "bytes": 1258531
+    },
+    "seasonal_test_pulse_ref": {
+      "built": "2026-12-14 07:23:26",
+      "bytes": 55
+    },
+    "ST_MODEL_MAIN": {
+      "built": "2026-12-14 07:26:18",
+      "bytes": 1498720964
+    },
+    "sts_hourly_citywide_daily_preds_predictive_full_2018_2025": {
+      "built": "2026-12-14 07:30:30",
+      "bytes": 247248
+    }
+  },
+  "script": {
+    "file": "/home/j.palmer/research/nowcasting-ops/test/outlook_2026_12/seasonal_outlook.R",
+    "sha256": "9540f68c7385ca32fe799c95d61b0d6c4ed2c6f1f182043f58f1717833a21386"
+  },
+  "code": {
+    "commit": "828a4396eb4d110776c332d77f18c26c1635dda2",
+    "branch": "ops-m3",
+    "modified": false
+  },
+  "minutes": 217
+}
