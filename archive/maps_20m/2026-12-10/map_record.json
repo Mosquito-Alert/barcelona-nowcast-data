@@ -1,0 +1,104 @@
+{
+  "product": "20 m map",
+  "issued": "2026-12-16 14:07:49 CET",
+  "models_as_of": "2026-12-10",
+  "models_fitted": "2026-12-16",
+  "year": 2026,
+  "first_day": "2026-01-01",
+  "last_day": "2026-12-10",
+  "days": 344,
+  "what": "For every point of the 20 m lattice: the expected catch of a BG trap per day (female tiger mosquitoes), averaged over the map's days, at the level of a typical year (year effects not predicted).",
+  "settings": {
+    "ndraws": 250,
+    "chunksize": 500,
+    "window_days": 7,
+    "sampling_effort": 0,
+    "workers": 8,
+    "test_bbox": null
+  },
+  "store_inputs": {
+    "BG_MODEL_MAIN": {
+      "built": "2026-12-16 08:14:28",
+      "bytes": 438985143
+    },
+    "D_mod_df_M10_base": {
+      "built": "2026-12-16 07:23:56",
+      "bytes": 479815
+    },
+    "end_date": {
+      "built": "2026-12-16 07:08:47",
+      "bytes": 81
+    },
+    "MA_daily_total": {
+      "built": "2026-12-16 07:19:43",
+      "bytes": 4780
+    },
+    "MA_MODEL_MAIN": {
+      "built": "2026-12-16 07:54:43",
+      "bytes": 122511516
+    },
+    "prepared_prediction_points_20m": {
+      "built": "2026-12-16 07:51:50",
+      "bytes": 55139744
+    },
+    "sts_hourly_citywide_daily_preds_predictive_full_2018_2025": {
+      "built": "2026-12-16 07:30:56",
+      "bytes": 247365
+    }
+  },
+  "script": {
+    "file": "scripts/ops/map_20m.R",
+    "sha256": "56eb1270795e8f01ca192ae6c07bf512e522195412b687fb0e034992a014bf71"
+  },
+  "code": {
+    "commit": "060005244e78fc7825f324781bfd8ef0e57e0690",
+    "branch": "ops-map20",
+    "modified": false
+  },
+  "minutes": 55.8,
+  "grid": {
+    "crs": "EPSG:3035",
+    "cell_m": 20,
+    "points": 254423,
+    "columns": 725,
+    "rows": 830,
+    "extent": [3655312.1093393, 3669812.1093393, 2058057.60634488, 2074657.60634488]
+  },
+  "bands": [
+    {
+      "band": 1,
+      "name": "catch_mean",
+      "description": "Expected catch of a BG trap per day (female tiger mosquitoes), the mean over the map's days (posterior mean)"
+    },
+    {
+      "band": 2,
+      "name": "catch_q05",
+      "description": "Lower end of its 90% interval (5th percentile of the posterior)"
+    },
+    {
+      "band": 3,
+      "name": "catch_q95",
+      "description": "Upper end of its 90% interval (95th percentile)"
+    }
+  ],
+  "drawing": {
+    "file": "map_20m_catch.png",
+    "band": "catch_mean",
+    "crs": "EPSG:3857",
+    "bounds": [
+      [41.3170149187618, 2.05231260964772],
+      [41.4682851181726, 2.22808998890881]
+    ],
+    "width": 1468,
+    "height": 1684,
+    "top": 8.5,
+    "colours": [
+      "#cce3fd",
+      "#84b9f3",
+      "#338ced",
+      "#1b64be",
+      "#0e3d7e"
+    ],
+    "pixels_per_cell": 2
+  }
+}

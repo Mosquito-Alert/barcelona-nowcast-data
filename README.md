@@ -1,9 +1,10 @@
 # Barcelona mosquito nowcast: data
 
 Daily estimates of the activity of the tiger mosquito (*Aedes albopictus*) in Barcelona: for the whole city,
-for each of its 73 neighbourhoods and for cells of 400 m. This repository holds every estimate published by
-the site [labs.mosquitoalert.com/barcelona-nowcast](https://labs.mosquitoalert.com/barcelona-nowcast/), and
-is updated every morning. The site's own code is in
+for each of its 73 neighbourhoods and for cells of 400 m, and a few times a year a map at 20 m. This repository
+holds every estimate published by the site
+[labs.mosquitoalert.com/barcelona-nowcast](https://labs.mosquitoalert.com/barcelona-nowcast/), and is updated
+every morning. The site's own code is in
 [Mosquito-Alert/barcelona-nowcast](https://github.com/Mosquito-Alert/barcelona-nowcast). The site is a
 preview: it is still being built, and the files below may change.
 
@@ -20,10 +21,14 @@ Once a month, a seasonal outlook runs the same models forward on ECMWF's seasona
 by week for the coming months. The outlooks are experimental: they are not yet ready for operational decisions,
 and how well they forecast the season is being checked month by month.
 
+A few times a year, a map at 20 m: at every point of a 20 m grid over the city, the expected catch per trap-day,
+averaged over the year's days up to the map's last day. Maps are made for the current year only.
+
 ## The files
 
-Everything is plain CSV or GeoJSON. Dates are days in Barcelona. In `data/`, values are rounded to four
-significant digits; the archive keeps them as published.
+Everything is plain CSV, JSON or GeoJSON, except the 20 m maps (GeoTIFF, and a PNG drawn for the site). Dates
+are days in Barcelona. In `data/`, values are rounded to four significant digits; the archive keeps them as
+published.
 
 | File | What it holds |
 |---|---|
@@ -40,8 +45,10 @@ significant digits; the archive keeps them as published.
 | `data/outlook_citywide.csv` | The newest seasonal outlook, citywide, week by week (each row is the mean of the 7 days ending on its `date`): the expected catch and the probability of presence, with the models' 90% interval (`_q05`, `_q95`) and the range of 90% of the weather scenarios (`_w05`, `_w95`); `days_seas5` counts the days of the week covered by ECMWF's forecast. |
 | `data/outlook_typical_year.csv` | The typical year shown with the outlook: for each day, the median expected catch of past seasons, as a mean over 7 days. |
 | `data/outlook.json` | The newest outlook at a glance: when it was issued, the forecast it comes from, and the season's start in the outlook, in the typical year and in the last season. |
+| `data/map_20m.json` | The newest 20 m map of each year at a glance (`by_year`): its days, its files, and the position and colour scale of its drawing on the site; `maps` lists every map in the archive. |
 | `archive/as_issued/YYYY/MM/DD/` | Every morning's issue exactly as published, never revised: the new days of the city's and the neighbourhoods' series, the provisional days (`provisional_citywide.csv`, `provisional_barris.csv`), the season, the 400 m cells, the run's record (the newest data of each source, the models' summaries, the software) and checksums (`SHA256SUMS`). |
 | `archive/outlooks/YYYY-MM/` | Every seasonal outlook exactly as issued, never revised: the citywide and neighbourhood tables, each weather scenario's citywide curve and the smart-trap signal under it, the season's start in each scenario, the outlook's record and checksums. |
+| `archive/maps_20m/YYYY-MM-DD/` | Every 20 m map exactly as made, never revised, in a folder named after the last day it covers: `map_20m.tif` (GeoTIFF, EPSG:3035, cells of 20 m; bands: the expected catch per trap-day with its 90% interval, `catch_mean`, `catch_q05`, `catch_q95`, the mean over the map's days), `map_20m_catch.png` (the expected catch as drawn on the site, in Web Mercator), the map's record and checksums. |
 
 Each day's estimate is kept as it was first published: later data do not revise it. That makes it possible to
 check the nowcasts against what happened with exactly what was known each morning.
@@ -58,8 +65,10 @@ The files are under the [Creative Commons Attribution 4.0 International](https:/
 licence (`LICENSE`). The weather behind the estimates is ERA5-Land, from the Copernicus Climate Change Service
 (the estimates contain modified Copernicus Climate Change Service information). The weather of the provisional
 days is ECMWF's IFS model (ECMWF, CC BY 4.0), from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). The
-seasonal outlooks use ECMWF's seasonal forecast SEAS5, from the Copernicus Climate Change Service. The
-neighbourhoods' outlines are from the city of Barcelona's open data.
+seasonal outlooks use ECMWF's seasonal forecast SEAS5, from the Copernicus Climate Change Service. The models
+also use the land cover of the Copernicus Urban Atlas, 2018 and 2021 editions (© European Union, Copernicus Land
+Monitoring Service, European Environment Agency). The neighbourhoods' outlines are from the city of Barcelona's
+open data.
 
 ## How to cite
 
