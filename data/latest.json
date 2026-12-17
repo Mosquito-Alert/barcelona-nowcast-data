@@ -1,27 +1,27 @@
 {
-  "issue_date": "2026-12-16",
-  "last_day": "2026-12-10",
+  "issue_date": "2026-12-17",
+  "last_day": "2026-12-11",
   "days_in_issue": 1,
   "years": [2026],
   "inputs": {
-    "weather": "2026-12-10",
+    "weather": "2026-12-11",
     "mosquito_alert_reports": "2026-11-20",
-    "smart_traps": "2026-12-16",
-    "sampling_effort": "2026-12-15"
+    "smart_traps": "2026-12-17",
+    "sampling_effort": "2026-12-16"
   },
   "city": {
-    "date": "2026-12-10",
-    "catch_mean": 0.09845,
-    "catch_q05": 0.05676,
-    "catch_q95": 0.1483,
-    "presence_mean": 0.0476,
-    "presence_q05": 0.03958,
-    "presence_q95": 0.05652
+    "date": "2026-12-11",
+    "catch_mean": 0.09265,
+    "catch_q05": 0.05292,
+    "catch_q95": 0.1397,
+    "presence_mean": 0.04671,
+    "presence_q05": 0.03909,
+    "presence_q95": 0.05588
   },
   "season": {
     "year": 2026,
     "first_day": "2026-01-01",
-    "last_day": "2026-12-10",
+    "last_day": "2026-12-11",
     "complete": true,
     "provisional": false,
     "basis": "issued",
@@ -35,7 +35,12 @@
     "peak_date": "2026-10-04",
     "threshold": 0.4133
   },
-  "provisional": null,
+  "provisional": {
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-16",
+    "days": 5,
+    "weather": "ECMWF IFS (Open-Meteo), corrected towards ERA5-Land"
+  },
   "settings": {
     "draws": 250,
     "window_days": 7,

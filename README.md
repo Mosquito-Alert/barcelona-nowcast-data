@@ -21,8 +21,9 @@ Once a month, a seasonal outlook runs the same models forward on ECMWF's seasona
 by week for the coming months. The outlooks are experimental: they are not yet ready for operational decisions,
 and how well they forecast the season is being checked month by month.
 
-A few times a year, a map at 20 m: at every point of a 20 m grid over the city, the expected catch per trap-day,
-averaged over the year's days up to the map's last day. Maps are made for the current year only.
+A few times a year, a map at 20 m: at every point of a 20 m grid over the city, the expected catch per trap-day
+and the probability of presence, averaged over the year's days up to the map's last day. Maps are made for the
+current year only.
 
 ## The files
 
@@ -45,10 +46,10 @@ published.
 | `data/outlook_citywide.csv` | The newest seasonal outlook, citywide, week by week (each row is the mean of the 7 days ending on its `date`): the expected catch and the probability of presence, with the models' 90% interval (`_q05`, `_q95`) and the range of 90% of the weather scenarios (`_w05`, `_w95`); `days_seas5` counts the days of the week covered by ECMWF's forecast. |
 | `data/outlook_typical_year.csv` | The typical year shown with the outlook: for each day, the median expected catch of past seasons, as a mean over 7 days. |
 | `data/outlook.json` | The newest outlook at a glance: when it was issued, the forecast it comes from, and the season's start in the outlook, in the typical year and in the last season. |
-| `data/map_20m.json` | The newest 20 m map of each year at a glance (`by_year`): its days, its files, and the position and colour scale of its drawing on the site; `maps` lists every map in the archive. |
+| `data/map_20m.json` | The newest 20 m map of each year at a glance (`by_year`): its days, its files, and the positions and colour scales of its drawings on the site (`drawings`, one per measure); `maps` lists every map in the archive. |
 | `archive/as_issued/YYYY/MM/DD/` | Every morning's issue exactly as published, never revised: the new days of the city's and the neighbourhoods' series, the provisional days (`provisional_citywide.csv`, `provisional_barris.csv`), the season, the 400 m cells, the run's record (the newest data of each source, the models' summaries, the software) and checksums (`SHA256SUMS`). |
 | `archive/outlooks/YYYY-MM/` | Every seasonal outlook exactly as issued, never revised: the citywide and neighbourhood tables, each weather scenario's citywide curve and the smart-trap signal under it, the season's start in each scenario, the outlook's record and checksums. |
-| `archive/maps_20m/YYYY-MM-DD/` | Every 20 m map exactly as made, never revised, in a folder named after the last day it covers: `map_20m.tif` (GeoTIFF, EPSG:3035, cells of 20 m; bands: the expected catch per trap-day with its 90% interval, `catch_mean`, `catch_q05`, `catch_q95`, the mean over the map's days), `map_20m_catch.png` (the expected catch as drawn on the site, in Web Mercator), the map's record and checksums. |
+| `archive/maps_20m/YYYY-MM-DD/` | Every 20 m map exactly as made, never revised, in a folder named after the last day it covers: `map_20m.tif` (GeoTIFF, EPSG:3035, cells of 20 m; bands: the expected catch per trap-day with its 90% interval, `catch_mean`, `catch_q05`, `catch_q95`, and the probability of presence with its 95% interval, `presence_mean`, `presence_q025`, `presence_q975`, each the mean over the map's days), `map_20m_catch.png` and `map_20m_presence.png` (the two measures as drawn on the site, in Web Mercator), the map's record and checksums. The first map, of 10 December 2026, has the expected catch only. |
 
 Each day's estimate is kept as it was first published: later data do not revise it. That makes it possible to
 check the nowcasts against what happened with exactly what was known each morning.

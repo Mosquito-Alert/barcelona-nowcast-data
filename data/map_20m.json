@@ -12,9 +12,20 @@
       "geotiff": "archive/maps_20m/2026-12-10/map_20m.tif",
       "geotiff_bytes": 2392176,
       "bands": ["catch_mean", "catch_q05", "catch_q95"],
+      "drawings": {
+        "catch": {
+          "file": "archive/maps_20m/2026-12-10/map_20m_catch.png",
+          "band": "catch_mean",
+          "bounds": [
+            [41.3170149187618, 2.05231260964772],
+            [41.4682851181726, 2.22808998890881]
+          ],
+          "top": 8.5
+        }
+      },
       "drawing": {
-        "file": "archive/maps_20m/2026-12-10/map_20m_catch.png",
         "measure": "catch",
+        "file": "archive/maps_20m/2026-12-10/map_20m_catch.png",
         "band": "catch_mean",
         "bounds": [
           [41.3170149187618, 2.05231260964772],
