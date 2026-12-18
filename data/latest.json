@@ -1,13 +1,13 @@
 {
-  "issue_date": "2026-12-17",
+  "issue_date": "2026-12-18",
   "last_day": "2026-12-11",
-  "days_in_issue": 1,
+  "days_in_issue": 0,
   "years": [2026],
   "inputs": {
     "weather": "2026-12-11",
     "mosquito_alert_reports": "2026-11-20",
-    "smart_traps": "2026-12-17",
-    "sampling_effort": "2026-12-16"
+    "smart_traps": "2026-12-18",
+    "sampling_effort": "2026-12-17"
   },
   "city": {
     "date": "2026-12-11",
@@ -37,11 +37,34 @@
   },
   "provisional": {
     "first_day": "2026-12-12",
-    "last_day": "2026-12-16",
-    "days": 5,
+    "last_day": "2026-12-18",
+    "days": 7,
     "weather": "ECMWF IFS (Open-Meteo), corrected towards ERA5-Land"
   },
-  "hourly": null,
+  "hourly": {
+    "first_hour_utc": "2026-12-17T23:00Z",
+    "last_hour_utc": "2026-12-19T22:00Z",
+    "days": [
+      {
+        "date": "2026-12-18",
+        "sunrise_utc": "2026-12-18T07:13Z",
+        "sunset_utc": "2026-12-18T16:24Z",
+        "smart_trap_catch_mean": 0.01347,
+        "smart_trap_catch_q05": 0.00784,
+        "smart_trap_catch_q95": 0.02124
+      },
+      {
+        "date": "2026-12-19",
+        "sunrise_utc": "2026-12-19T07:14Z",
+        "sunset_utc": "2026-12-19T16:25Z",
+        "smart_trap_catch_mean": 0.02315,
+        "smart_trap_catch_q05": 0.01409,
+        "smart_trap_catch_q95": 0.03837
+      }
+    ],
+    "measure": "expected catch of one smart trap per hour",
+    "weather": "ECMWF IFS (Open-Meteo): this morning's forecast, corrected towards ERA5-Land"
+  },
   "settings": {
     "draws": 250,
     "window_days": 7,
