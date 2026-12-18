@@ -1,0 +1,61 @@
+{
+  "product": "hindcast",
+  "made": "2026-12-18 20:17:06 CET",
+  "year": 2025,
+  "first_day": "2025-01-01",
+  "last_day": "2025-12-31",
+  "days": 365,
+  "models_as_of": "2026-12-11",
+  "models_fitted": "2026-12-18",
+  "what": "Every day of a year before the nowcast began, estimated afterwards as the daily run estimates its days: the expected catch of a BG trap per day (female tiger mosquitoes) and the probability of presence, citywide, with their 90% intervals, at the level of a typical year (year effects not predicted), from the models of the daily run of the as-of date; the season by the daily run's rule.",
+  "settings": {
+    "ndraws": 250,
+    "window_days": 7,
+    "per_barri": 300,
+    "points_seed": 20261210,
+    "points": 21899,
+    "workers": 10,
+    "seed": 20261218,
+    "test_days": null
+  },
+  "store_inputs": {
+    "BG_MODEL_MAIN": {
+      "built": "2026-12-18 08:16:38",
+      "bytes": 439072353
+    },
+    "end_date": {
+      "built": "2026-12-18 09:31:13",
+      "bytes": 81
+    },
+    "MA_daily_total": {
+      "built": "2026-12-18 07:19:11",
+      "bytes": 4812
+    },
+    "MA_MODEL_MAIN": {
+      "built": "2026-12-18 07:51:54",
+      "bytes": 135326835
+    },
+    "ops_points": {
+      "built": "2026-12-17 10:45:48",
+      "bytes": 1258533
+    },
+    "ops_settings": {
+      "built": "2026-12-18 09:31:24",
+      "bytes": 194
+    },
+    "sts_hourly_citywide_daily_preds_predictive_full_2018_2025": {
+      "built": "2026-12-17 10:14:22",
+      "bytes": 247472
+    }
+  },
+  "script": {
+    "file": "scripts/ops/hindcast_year.R",
+    "sha256": "d8e05f1aae1fd6aba58d47f6ce75020fa5f5d0ecc3ee0a10bd44c58a09266e43"
+  },
+  "code": {
+    "commit": "c90835d2247fd84bd3fa016658a78389661b46a9",
+    "branch": "ops-seasons",
+    "modified": false
+  },
+  "minutes": 68.2
+}

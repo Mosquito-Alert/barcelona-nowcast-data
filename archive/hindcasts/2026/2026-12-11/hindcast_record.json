@@ -1,0 +1,66 @@
+{
+  "product": "hindcast",
+  "made": "2026-12-18 21:15:24 CET",
+  "year": 2026,
+  "first_day": "2026-01-01",
+  "last_day": "2026-12-11",
+  "days": 345,
+  "complete": false,
+  "models_as_of": "2026-12-11",
+  "models_fitted": "2026-12-18",
+  "what": "Every day of a year in progress, to the models' as-of date, estimated afterwards as the daily run estimates its days: the expected catch of a BG trap per day (female tiger mosquitoes) and the probability of presence, citywide, with their 90% intervals, at the level of a typical year (year effects not predicted), from the models of the daily run of the as-of date; the season by the daily run's rule on these days and the climatology of past seasons for the rest of the year.",
+  "settings": {
+    "ndraws": 250,
+    "window_days": 7,
+    "per_barri": 300,
+    "points_seed": 20261210,
+    "points": 21899,
+    "workers": 10,
+    "seed": 20261218,
+    "test_days": null
+  },
+  "climatology": {
+    "file": "/home/j.palmer/research/nowcasting-ops/repo/data/ops/season_climatology_run13.csv",
+    "sha256": "29763225575b9f6627a2ff53fc5ed941bbe06f436b60e8b43f61ebc601f2fffb"
+  },
+  "store_inputs": {
+    "BG_MODEL_MAIN": {
+      "built": "2026-12-18 08:16:38",
+      "bytes": 439072353
+    },
+    "end_date": {
+      "built": "2026-12-18 09:31:13",
+      "bytes": 81
+    },
+    "MA_daily_total": {
+      "built": "2026-12-18 07:19:11",
+      "bytes": 4812
+    },
+    "MA_MODEL_MAIN": {
+      "built": "2026-12-18 07:51:54",
+      "bytes": 135326835
+    },
+    "ops_points": {
+      "built": "2026-12-17 10:45:48",
+      "bytes": 1258533
+    },
+    "ops_settings": {
+      "built": "2026-12-18 09:31:24",
+      "bytes": 194
+    },
+    "sts_hourly_citywide_daily_preds_predictive_full_2018_2025": {
+      "built": "2026-12-17 10:14:22",
+      "bytes": 247472
+    }
+  },
+  "script": {
+    "file": "scripts/ops/hindcast_year.R",
+    "sha256": "0da7c607c8d814bb6ae6b5429dd1d8f9dda5ef953b95319c13a867e6b9cafd1b"
+  },
+  "code": {
+    "commit": "c90835d2247fd84bd3fa016658a78389661b46a9",
+    "branch": "HEAD",
+    "modified": true
+  },
+  "minutes": 63.9
+}
