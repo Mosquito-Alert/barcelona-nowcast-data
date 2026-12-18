@@ -41,6 +41,7 @@
     "days": 5,
     "weather": "ECMWF IFS (Open-Meteo), corrected towards ERA5-Land"
   },
+  "hourly": null,
   "settings": {
     "draws": 250,
     "window_days": 7,

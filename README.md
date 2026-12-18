@@ -13,9 +13,9 @@ Mosquitoes for Public Health Decision-Making* (Palmer et al., submitted), run ev
 the counts of Internet-connected smart traps, the citizen-science reports of Mosquito Alert, and the ERA5-Land
 weather record. Collections from BG-Sentinel traps (2018, and 2020 to 2025) calibrate the expected catch. The
 estimates end about six days before the day they are published, as the weather record does. The days after
-that, up to the day before publication, are given as provisional estimates, made with the weather of ECMWF's
-operational forecast model (IFS) adjusted to ERA5-Land. Each morning's issue replaces the provisional days of
-the day before, and they never enter the series.
+that, up to the day of publication, are given as provisional estimates, made with the weather of ECMWF's
+operational forecast model (IFS) adjusted to ERA5-Land (for the day of publication itself, that morning's
+forecast). Each morning's issue replaces the provisional days of the day before, and they never enter the series.
 
 Once a month, a seasonal outlook runs the same models forward on ECMWF's seasonal weather forecast (SEAS5), week
 by week for the coming months. The outlooks are experimental: they are not yet ready for operational decisions,
@@ -35,8 +35,9 @@ published.
 |---|---|
 | `data/series_citywide.csv` | The citywide estimates of every day as first published: the expected catch per trap-day and the probability of presence, each with its 90% interval (`_q05`, `_q95`), and the day each was published (`issue_date`). |
 | `data/series_barris_YYYY.csv` | The same for each neighbourhood (`barri`: the city's two-digit code), one file per year. |
-| `data/provisional_citywide.csv` | The provisional days of the newest issue, citywide: the days after the last day of the series, up to the day before publication, with the same columns. Replaced every morning. |
+| `data/provisional_citywide.csv` | The provisional days of the newest issue, citywide: the days after the last day of the series, up to the day of publication, with the same columns. Replaced every morning. |
 | `data/provisional_barris.csv` | The same for each neighbourhood. |
+| `data/hourly_citywide.csv` | The hourly forecast of the newest issue: the expected catch of Aedes albopictus females by one smart trap (an average trap) in each hour of the day of publication and the next day, with its 90% interval (`_q05`, `_q95`), from that morning's ECMWF forecast (IFS) adjusted to ERA5-Land. Each row is an hour, given by its start in UTC (`time_utc`) and in Barcelona (`date`, `hour`); `latest.json` gives each day's sunrise, sunset and total. Replaced every morning. |
 | `data/season.csv` | The season as each morning's issue saw it: start, end, peak and threshold, by the article's rule. |
 | `data/cells_400m_YYYY.csv` | The 400 m cells of a year: the probability of presence with its 90% interval, from the newest fit of that year. |
 | `data/geo/barris.geojson` | The neighbourhoods' outlines, from the city's open data (simplified), with their districts. |
@@ -47,7 +48,7 @@ published.
 | `data/outlook_typical_year.csv` | The typical year shown with the outlook: for each day, the median expected catch of past seasons, as a mean over 7 days. |
 | `data/outlook.json` | The newest outlook at a glance: when it was issued, the forecast it comes from, and the season's start in the outlook, in the typical year and in the last season. |
 | `data/map_20m.json` | The newest 20 m map of each year at a glance (`by_year`): its days, its files, and the positions and colour scales of its drawings on the site (`drawings`, one per measure); `maps` lists every map in the archive. |
-| `archive/as_issued/YYYY/MM/DD/` | Every morning's issue exactly as published, never revised: the new days of the city's and the neighbourhoods' series, the provisional days (`provisional_citywide.csv`, `provisional_barris.csv`), the season, the 400 m cells, the run's record (the newest data of each source, the models' summaries, the software) and checksums (`SHA256SUMS`). |
+| `archive/as_issued/YYYY/MM/DD/` | Every morning's issue exactly as published, never revised: the new days of the city's and the neighbourhoods' series, the provisional days (`provisional_citywide.csv`, `provisional_barris.csv`), the hourly forecast (`hourly_citywide.csv`, and `hourly_days.csv` with each day's sunrise, sunset and total), the season, the 400 m cells, the run's record (the newest data of each source, the models' summaries, the software) and checksums (`SHA256SUMS`). |
 | `archive/outlooks/YYYY-MM/` | Every seasonal outlook exactly as issued, never revised: the citywide and neighbourhood tables, each weather scenario's citywide curve and the smart-trap signal under it, the season's start in each scenario, the outlook's record and checksums. |
 | `archive/maps_20m/YYYY-MM-DD/` | Every 20 m map exactly as made, never revised, in a folder named after the last day it covers: `map_20m.tif` (GeoTIFF, EPSG:3035, cells of 20 m; bands: the expected catch per trap-day with its 90% interval, `catch_mean`, `catch_q05`, `catch_q95`, and the probability of presence with its 95% interval, `presence_mean`, `presence_q025`, `presence_q975`, each the mean over the map's days), `map_20m_catch.png` and `map_20m_presence.png` (the two measures as drawn on the site, in Web Mercator), the map's record and checksums. The first map, of 10 December 2026, has the expected catch only. |
 
