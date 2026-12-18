@@ -25,6 +25,12 @@ A few times a year, a map at 20 m: at every point of a 20 m grid over the city, 
 and the probability of presence, averaged over the year's days up to the map's last day. Maps are made for the
 current year only.
 
+Hindcasts estimate a season afterwards: every day of it with the models of a later morning, in the same way as the
+daily estimates. The current season is hindcast again every week, and the site shows it that way, followed by the
+days published since; the days as first published stay in `series_citywide.csv`, for measuring how well the daily
+estimates did. The season before the site began (2025) was hindcast once. Hindcasts are kept apart from the series
+as published.
+
 ## The files
 
 Everything is plain CSV, JSON or GeoJSON, except the 20 m maps (GeoTIFF, and a PNG drawn for the site). Dates
@@ -37,19 +43,22 @@ published.
 | `data/series_barris_YYYY.csv` | The same for each neighbourhood (`barri`: the city's two-digit code), one file per year. |
 | `data/provisional_citywide.csv` | The provisional days of the newest issue, citywide: the days after the last day of the series, up to the day of publication, with the same columns. Replaced every morning. |
 | `data/provisional_barris.csv` | The same for each neighbourhood. |
-| `data/hourly_citywide.csv` | The hourly forecast of the newest issue: the expected catch of Aedes albopictus females by one smart trap (an average trap) in each hour of the day of publication and the next day, with its 90% interval (`_q05`, `_q95`), from that morning's ECMWF forecast (IFS) adjusted to ERA5-Land. Each row is an hour, given by its start in UTC (`time_utc`) and in Barcelona (`date`, `hour`); `latest.json` gives each day's sunrise, sunset and total. Replaced every morning. |
+| `data/hourly_citywide.csv` | The hourly forecast of the newest issue: the expected catch of Aedes albopictus females by one smart trap (an average trap) in each hour of the day of publication and the six days after it, with its 90% interval (`_q05`, `_q95`), from that morning's ECMWF forecast (IFS) adjusted to ERA5-Land. Each row is an hour, given by its start in UTC (`time_utc`) and in Barcelona (`date`, `hour`); `latest.json` gives each day's sunrise, sunset and total. Replaced every morning. |
 | `data/season.csv` | The season as each morning's issue saw it: start, end, peak and threshold, by the article's rule. |
 | `data/cells_400m_YYYY.csv` | The 400 m cells of a year: the probability of presence with its 90% interval, from the newest fit of that year. |
 | `data/geo/barris.geojson` | The neighbourhoods' outlines, from the city's open data (simplified), with their districts. |
 | `data/geo/cells_400m.geojson` | The outlines of the 400 m cells (`grid_ID`). |
 | `data/runs.csv` | One line for each morning's run: when it started and what it did. |
-| `data/latest.json` | The newest issue at a glance. |
+| `data/latest.json` | The newest issue at a glance, with the thresholds of the activity levels shown on the site (`activity`: a day's citywide expected catch is low below a third of the peak of a typical year, medium from a third to two thirds, high from two thirds). |
 | `data/outlook_citywide.csv` | The newest seasonal outlook, citywide, week by week (each row is the mean of the 7 days ending on its `date`): the expected catch and the probability of presence, with the models' 90% interval (`_q05`, `_q95`) and the range of 90% of the weather scenarios (`_w05`, `_w95`); `days_seas5` counts the days of the week covered by ECMWF's forecast. |
 | `data/outlook_typical_year.csv` | The typical year shown with the outlook: for each day, the median expected catch of past seasons, as a mean over 7 days. |
 | `data/outlook.json` | The newest outlook at a glance: when it was issued, the forecast it comes from, and the season's start in the outlook, in the typical year and in the last season. |
+| `data/hindcast_citywide.csv` | The hindcasts: every day of each year from its newest hindcast, citywide, followed by the days published after that hindcast's last day (`source`: `hindcast` or `issued`), with the columns of `series_citywide.csv`, the as-of date of the models that made the hindcast (`models_as_of`) and the day each published day was issued (`issue_date`). |
+| `data/hindcast_season.csv` | The season of each of those years, by the same rule, on that series, with the day its hindcast was made (`made`) and the number of published days that follow it (`issued_days`). |
 | `data/map_20m.json` | The newest 20 m map of each year at a glance (`by_year`): its days, its files, and the positions and colour scales of its drawings on the site (`drawings`, one per measure); `maps` lists every map in the archive. |
 | `archive/as_issued/YYYY/MM/DD/` | Every morning's issue exactly as published, never revised: the new days of the city's and the neighbourhoods' series, the provisional days (`provisional_citywide.csv`, `provisional_barris.csv`), the hourly forecast (`hourly_citywide.csv`, and `hourly_days.csv` with each day's sunrise, sunset and total), the season, the 400 m cells, the run's record (the newest data of each source, the models' summaries, the software) and checksums (`SHA256SUMS`). On a morning when the weather record has not advanced, no day enters the series: that issue holds the provisional days, the hourly forecast, the season, the record and the checksums only. |
 | `archive/outlooks/YYYY-MM/` | Every seasonal outlook exactly as issued, never revised: the citywide and neighbourhood tables, each weather scenario's citywide curve and the smart-trap signal under it, the season's start in each scenario, the outlook's record and checksums. |
+| `archive/hindcasts/YYYY/YYYY-MM-DD/` | Every hindcast exactly as made, never revised, in a folder named after its year and the as-of date of its models: the citywide days (`hindcast_citywide.csv`), the season, the hindcast's record and checksums. |
 | `archive/maps_20m/YYYY-MM-DD/` | Every 20 m map exactly as made, never revised, in a folder named after the last day it covers: `map_20m.tif` (GeoTIFF, EPSG:3035, cells of 20 m; bands: the expected catch per trap-day with its 90% interval, `catch_mean`, `catch_q05`, `catch_q95`, and the probability of presence with its 95% interval, `presence_mean`, `presence_q025`, `presence_q975`, each the mean over the map's days), `map_20m_catch.png` and `map_20m_presence.png` (the two measures as drawn on the site, in Web Mercator), the map's record and checksums. The first map, of 10 December 2026, has the expected catch only. |
 
 Each day's estimate is kept as it was first published: later data do not revise it. That makes it possible to

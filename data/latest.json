@@ -65,6 +65,17 @@
     "measure": "expected catch of one smart trap per hour",
     "weather": "ECMWF IFS (Open-Meteo): this morning's forecast, corrected towards ERA5-Land"
   },
+  "activity": {
+    "typical_peak": 4.708,
+    "medium_from": 1.569,
+    "high_from": 3.139,
+    "measure": "catch_mean",
+    "rule": "the day's citywide expected catch per trap-day: low below a third of the typical year's peak (its largest 7-day mean), medium from a third to two thirds of it, high from two thirds",
+    "climatology": {
+      "file": "./data/ops/season_climatology_run13.csv",
+      "sha256": "29763225575b9f6627a2ff53fc5ed941bbe06f436b60e8b43f61ebc601f2fffb"
+    }
+  },
   "settings": {
     "draws": 250,
     "window_days": 7,
