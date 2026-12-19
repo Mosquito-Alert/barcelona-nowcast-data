@@ -41,6 +41,15 @@
           [41.4682851181726, 2.22808998890881]
         ],
         "top": 8.5
+      },
+      "cells": {
+        "file": "data/map_20m_cells_2026.csv",
+        "hexagons": 845,
+        "city": {
+          "catch_mean": 1.391,
+          "presence_mean": 0.0896,
+          "n_cells": 254423
+        }
       }
     }
   ],

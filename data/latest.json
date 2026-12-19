@@ -1,13 +1,13 @@
 {
-  "issue_date": "2026-12-18",
+  "issue_date": "2026-12-19",
   "last_day": "2026-12-11",
   "days_in_issue": 0,
   "years": [2026],
   "inputs": {
     "weather": "2026-12-11",
     "mosquito_alert_reports": "2026-11-20",
-    "smart_traps": "2026-12-18",
-    "sampling_effort": "2026-12-17"
+    "smart_traps": "2026-12-19",
+    "sampling_effort": "2026-12-18"
   },
   "city": {
     "date": "2026-12-11",
@@ -37,29 +37,69 @@
   },
   "provisional": {
     "first_day": "2026-12-12",
-    "last_day": "2026-12-18",
-    "days": 7,
+    "last_day": "2026-12-19",
+    "days": 8,
     "weather": "ECMWF IFS (Open-Meteo), corrected towards ERA5-Land"
   },
   "hourly": {
-    "first_hour_utc": "2026-12-17T23:00Z",
-    "last_hour_utc": "2026-12-19T22:00Z",
+    "first_hour_utc": "2026-12-18T23:00Z",
+    "last_hour_utc": "2026-12-25T22:00Z",
     "days": [
-      {
-        "date": "2026-12-18",
-        "sunrise_utc": "2026-12-18T07:13Z",
-        "sunset_utc": "2026-12-18T16:24Z",
-        "smart_trap_catch_mean": 0.01347,
-        "smart_trap_catch_q05": 0.00784,
-        "smart_trap_catch_q95": 0.02124
-      },
       {
         "date": "2026-12-19",
         "sunrise_utc": "2026-12-19T07:14Z",
         "sunset_utc": "2026-12-19T16:25Z",
-        "smart_trap_catch_mean": 0.02315,
-        "smart_trap_catch_q05": 0.01409,
-        "smart_trap_catch_q95": 0.03837
+        "smart_trap_catch_mean": 0.02482,
+        "smart_trap_catch_q05": 0.01504,
+        "smart_trap_catch_q95": 0.04068
+      },
+      {
+        "date": "2026-12-20",
+        "sunrise_utc": "2026-12-20T07:14Z",
+        "sunset_utc": "2026-12-20T16:25Z",
+        "smart_trap_catch_mean": 0.02413,
+        "smart_trap_catch_q05": 0.01448,
+        "smart_trap_catch_q95": 0.03797
+      },
+      {
+        "date": "2026-12-21",
+        "sunrise_utc": "2026-12-21T07:15Z",
+        "sunset_utc": "2026-12-21T16:25Z",
+        "smart_trap_catch_mean": 0.01511,
+        "smart_trap_catch_q05": 0.008757,
+        "smart_trap_catch_q95": 0.02362
+      },
+      {
+        "date": "2026-12-22",
+        "sunrise_utc": "2026-12-22T07:15Z",
+        "sunset_utc": "2026-12-22T16:26Z",
+        "smart_trap_catch_mean": 0.02174,
+        "smart_trap_catch_q05": 0.01254,
+        "smart_trap_catch_q95": 0.03476
+      },
+      {
+        "date": "2026-12-23",
+        "sunrise_utc": "2026-12-23T07:16Z",
+        "sunset_utc": "2026-12-23T16:26Z",
+        "smart_trap_catch_mean": 0.01611,
+        "smart_trap_catch_q05": 0.009135,
+        "smart_trap_catch_q95": 0.02505
+      },
+      {
+        "date": "2026-12-24",
+        "sunrise_utc": "2026-12-24T07:16Z",
+        "sunset_utc": "2026-12-24T16:27Z",
+        "smart_trap_catch_mean": 0.019,
+        "smart_trap_catch_q05": 0.01076,
+        "smart_trap_catch_q95": 0.03163
+      },
+      {
+        "date": "2026-12-25",
+        "sunrise_utc": "2026-12-25T07:16Z",
+        "sunset_utc": "2026-12-25T16:28Z",
+        "smart_trap_catch_mean": 0.01655,
+        "smart_trap_catch_q05": 0.009673,
+        "smart_trap_catch_q95": 0.02607
       }
     ],
     "measure": "expected catch of one smart trap per hour",
@@ -75,6 +115,12 @@
       "file": "./data/ops/season_climatology_run13.csv",
       "sha256": "29763225575b9f6627a2ff53fc5ed941bbe06f436b60e8b43f61ebc601f2fffb"
     }
+  },
+  "count_cap": {
+    "prob": 0.99,
+    "per_trap_day_mean": 25.3088084474367,
+    "per_trap_day_q05": 16.6712215572866,
+    "per_trap_day_q95": 36.3966560859249
   },
   "settings": {
     "draws": 250,
