@@ -5,8 +5,7 @@ for each of its 73 neighbourhoods and for cells of 400 m, and a few times a year
 holds every estimate published by the site
 [labs.mosquitoalert.com/barcelona-nowcast](https://labs.mosquitoalert.com/barcelona-nowcast/), and is updated
 every morning. The site's own code is in
-[Mosquito-Alert/barcelona-nowcast](https://github.com/Mosquito-Alert/barcelona-nowcast). The site is a
-preview: it is still being built, and the files below may change.
+[Mosquito-Alert/barcelona-nowcast](https://github.com/Mosquito-Alert/barcelona-nowcast).
 
 The estimates come from the models of the article *Nowcasting, Hindcasting, and Forecasting Urban Vector
 Mosquitoes for Public Health Decision-Making* (Palmer et al., submitted), run every morning on the newest data:
