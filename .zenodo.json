@@ -1,0 +1,78 @@
+{
+  "upload_type": "dataset",
+  "title": "Barcelona mosquito nowcast: daily estimates of the tiger mosquito, as issued",
+  "creators": [
+    {
+      "name": "Palmer, John R.B.",
+      "affiliation": "Universitat Pompeu Fabra",
+      "orcid": "0000-0002-2648-7860"
+    },
+    {
+      "name": "Bartumeus, Frederic",
+      "affiliation": "Centre d'Estudis Avançats de Blanes (CEAB-CSIC); CREAF; ICREA",
+      "orcid": "0000-0001-6908-3797"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Mosquito Alert",
+      "type": "ResearchGroup"
+    }
+  ],
+  "description": "<p>Daily estimates of the activity of the tiger mosquito (<em>Aedes albopictus</em>) in Barcelona, Spain, as published every morning by the Barcelona mosquito nowcast (<a href=\"https://labs.mosquitoalert.com/barcelona-nowcast/\">labs.mosquitoalert.com/barcelona-nowcast</a>): for the whole city, for each of its 73 neighbourhoods and for cells of 400 m, with a forecast hour by hour for the day of publication and the six days after it. The files also hold the monthly seasonal outlooks, which are experimental, hindcasts of whole seasons, estimated afterwards, and maps at 20 m.</p><p>The estimates come from the models of the article <em>Nowcasting, Hindcasting, and Forecasting Urban Vector Mosquitoes for Public Health Decision-Making</em>, run every morning on the newest data: the counts of Internet-connected smart traps, the reports of Mosquito Alert's participants and the ERA5-Land weather record. Collections from BG-Sentinel traps calibrate the expected catch. The two measures are the expected catch per trap-day (the number of female tiger mosquitoes that a BG-Sentinel trap would catch in a day) and the probability of presence, given with their intervals and at the level of a typical year.</p><p>Every morning's issue is kept exactly as published, with checksums, so that the estimates can be checked against what was known on the day. Each version of this record is the repository <a href=\"https://github.com/Mosquito-Alert/barcelona-nowcast-data\">Mosquito-Alert/barcelona-nowcast-data</a> on the day of its release; its README describes every file.</p><p>The weather is ERA5-Land, from the Copernicus Climate Change Service (the estimates contain modified Copernicus Climate Change Service information). The provisional days and the hourly forecast use ECMWF's IFS model (CC BY 4.0), from Open-Meteo, and the outlooks ECMWF's seasonal forecast SEAS5, from the Copernicus Climate Change Service. The land cover is the Copernicus Urban Atlas (© European Union, Copernicus Land Monitoring Service, European Environment Agency), and the neighbourhoods' outlines are from the city of Barcelona's open data.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Aedes albopictus",
+    "tiger mosquito",
+    "nowcasting",
+    "hindcasting",
+    "seasonal forecasting",
+    "vector surveillance",
+    "public health",
+    "smart traps",
+    "citizen science",
+    "Mosquito Alert",
+    "Barcelona"
+  ],
+  "grants": [
+    {
+      "id": "10.13039/501100000780::101086640"
+    },
+    {
+      "id": "10.13039/501100000780::853271"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://labs.mosquitoalert.com/barcelona-nowcast/about.html",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "10.5281/zenodo.24609857",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24568715",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.24568483",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.24568625",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.22112557",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}

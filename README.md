@@ -27,7 +27,7 @@ current year only.
 Hindcasts estimate a season afterwards: every day of it with the models of a later morning, in the same way as the
 daily estimates. The current season is hindcast again every week, and the site shows it that way, followed by the
 days published since; the days as first published stay in `series_citywide.csv`, for measuring how well the daily
-estimates did. The season before the site began (2025) was hindcast once. Hindcasts are kept apart from the series
+estimates did. The seasons before the site began (2018 to 2025) were each hindcast once. Hindcasts are kept apart from the series
 as published.
 
 ## The files

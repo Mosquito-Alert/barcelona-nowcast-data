@@ -1,0 +1,2 @@
+year,first_day,last_day,days,complete,provisional,basis,started,start,start_expected,ended,end,end_expected,floor,peak,peak_date,threshold
+2021,2021-01-01,2021-12-31,365,TRUE,FALSE,hindcast,TRUE,2021-05-01,,TRUE,2021-11-18,,0.00282198043072963,4.06165428853745,2021-08-03,0.408705211241402

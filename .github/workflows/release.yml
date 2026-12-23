@@ -1,13 +1,24 @@
 name: "release"
 
-# Creates a GitHub release whenever a tag starting with "v" is pushed. Once this repository is switched on at
-# zenodo.org/account/settings/github, Zenodo archives each release and gives it a DOI. No tag is pushed until
-# the dataset's record is settled; the daily publishing never pushes tags.
+# Makes the releases that Zenodo archives. Once this repository is switched on at
+# zenodo.org/account/settings/github, Zenodo keeps each release as a new version of the dataset's record, with the
+# metadata in .zenodo.json, and gives it a DOI. A release is made:
+#   - on the 10th of each month, by itself, named after the day (v2027.01.10): after that morning's issues, and
+#     two days after the monthly 20 m map of Barcelona;
+#   - when a tag starting with "v" is pushed, named after the tag;
+#   - by hand, from the repository's Actions tab ("Run workflow"), named after the day.
+# A release whose name exists already is not made again. The daily publishing never pushes tags.
+#
+# The same file serves every data repository archived on Zenodo: Barcelona's (from portal_data/ in the pipeline's
+# repository) and each region's that has a .zenodo.json (scripts/regions/publish_region.sh copies it).
 #
 # `permissions: contents: write` is needed: a repository created after GitHub's 2023 change of defaults gives
 # the workflow's token read-only access, and creating a release fails without it.
 
 on:
+  schedule:
+    - cron: '0 12 10 * *'
+  workflow_dispatch:
   push:
     tags:
       - 'v*'
@@ -24,7 +35,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v$(date -u +%Y.%m.%d)"
+          fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "A release named $tag exists already: none made."
+            exit 0
+          fi
+          gh release create "$tag" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "$GITHUB_REF_NAME" \
-            --notes "Every estimate published by the Barcelona mosquito nowcast up to this release."
+            --target "$GITHUB_SHA" \
+            --title "$tag" \
+            --notes "Every estimate published up to this release, with every morning's issue exactly as published."
