@@ -21,8 +21,8 @@ by week for the coming months. The outlooks are experimental: they are not yet r
 and how well they forecast the season is being checked month by month.
 
 A few times a year, a map at 20 m: at every point of a 20 m grid over the city, the expected catch per trap-day
-and the probability of presence, averaged over the year's days up to the map's last day. Maps are made for the
-current year only.
+and the probability of presence, averaged over the year's days up to the map's last day. The years before the site
+began (2018 to 2025) were each mapped once, whole.
 
 Hindcasts estimate a season afterwards: every day of it with the models of a later morning, in the same way as the
 daily estimates. The current season is hindcast again every week, and the site shows it that way, followed by the
