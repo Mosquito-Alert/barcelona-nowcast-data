@@ -1,0 +1,584 @@
+{
+  "issue_date": "2026-12-27",
+  "asof_date": "2026-12-21",
+  "target_dates": "2026-12-21",
+  "inputs_last_day": [
+    {
+      "source": "trs_daily",
+      "last_day": "2026-12-21"
+    },
+    {
+      "source": "smart_trap_events",
+      "last_day": "2026-12-27"
+    },
+    {
+      "source": "malert_reports",
+      "last_day": "2026-11-20"
+    },
+    {
+      "source": "era5_processed",
+      "last_day": "2026-12-22"
+    },
+    {
+      "source": "seas5_forecast",
+      "last_day": "2026-12-01"
+    },
+    {
+      "source": "bg_trap_data",
+      "last_day": "2025-01-18"
+    }
+  ],
+  "pulls": {
+    "issue_date": "2026-12-27",
+    "asof_date": "2026-12-21",
+    "inputs_last_day": {
+      "effort": "2026-12-26",
+      "smart_traps": "2026-12-27"
+    },
+    "smart_trap_devices": {
+      "accepted": [
+        "ASPB 1",
+        "ASPB 2",
+        "ASPB 3",
+        "ASPB 4",
+        "ASPB 5",
+        "ASPB 6",
+        "ASPB 6 (Zoo 4x4)",
+        "ASPB 7",
+        "ASPB 7  (Pedralbes 4x4)",
+        "ASPB-025",
+        "ASPB-026",
+        "ASPB-027",
+        "ASPB-028",
+        "ASPB-029",
+        "ASPB-030",
+        "ASPB-031",
+        "ASPB-032",
+        "ASPB-035",
+        "ASPB-037",
+        "ASPB-038",
+        "ASPB-039",
+        "ASPB-041"
+      ],
+      "left_out": [
+        "AA-243 (DemoMOBVEC)",
+        "AA-244 (DemoMOBVEC)",
+        "AA-246 (DemoMOBVEC)",
+        "AA-289 (DemoMOBVECwifi)"
+      ]
+    },
+    "pulls": [
+      {
+        "source": "era5",
+        "ok": true,
+        "status_download": 0,
+        "status_process": 0,
+        "requested_from": "2026-12-01",
+        "last_day_before": "2026-12-20",
+        "last_day": "2026-12-21",
+        "seconds": 1397.4,
+        "logs": [
+          "logs/ops/pull_era5_download_20261227_070224.log",
+          "logs/ops/pull_era5_process_20261227_072456.log"
+        ],
+        "note": ""
+      },
+      {
+        "source": "mosquito_alert",
+        "ok": true,
+        "status": 0,
+        "rows": 2336,
+        "seconds": 40.7,
+        "log": "logs/ops/pull_mosquito_alert_20261227_072534.log",
+        "note": ""
+      },
+      {
+        "source": "smart_traps",
+        "ok": true,
+        "events_before": 430968,
+        "events_after": 431144,
+        "last_day": "2026-12-27",
+        "seconds": 55.3,
+        "note": ""
+      },
+      {
+        "source": "effort",
+        "ok": true,
+        "last_date": "2026-12-26",
+        "version": "10.5281_zenodo.25675917",
+        "md5": "e5283231bdbdafc76946bf6f32264d22",
+        "seconds": 14.1,
+        "note": ""
+      },
+      {
+        "source": "ifs",
+        "ok": true,
+        "rows": 2592,
+        "first_hour": "2026-11-22T00:00",
+        "last_hour": "2026-12-27T23:00",
+        "seconds": 0.5,
+        "note": ""
+      },
+      {
+        "source": "ifs_next",
+        "ok": true,
+        "rows": 576,
+        "first_hour": "2026-12-26T00:00",
+        "last_hour": "2027-01-02T23:00",
+        "seconds": 0.4,
+        "note": ""
+      }
+    ],
+    "gate": [
+      {
+        "check": "weather",
+        "status": "OK",
+        "note": "as-of date 2026-12-21, 6 days before the run"
+      },
+      {
+        "check": "effort",
+        "status": "OK",
+        "note": "sampling effort to 2026-12-26"
+      },
+      {
+        "check": "download mosquito_alert",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download era5",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download effort",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download smart_traps",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download ifs",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "download ifs_next",
+        "status": "OK",
+        "note": "downloaded today"
+      },
+      {
+        "check": "smart traps",
+        "status": "OK",
+        "note": "last event 2026-12-27"
+      },
+      {
+        "check": "smart-trap devices",
+        "status": "OK",
+        "note": "22 device names accepted, 4 left out as listed in st_excluded_devices"
+      }
+    ]
+  },
+  "code": {
+    "commit": "d9ba6381594d87d5536c3d90cc3949a97ebd089a",
+    "dirty": false
+  },
+  "settings": {
+    "ndraws": 250,
+    "window_days": 7,
+    "points_per_barri": 300,
+    "points_seed": 20261210,
+    "cells_year": 2026,
+    "year_terms": "not predicted with, as in the article",
+    "season_climatology": {
+      "file": "data/ops/season_climatology_run13.csv",
+      "sha256": "29763225575b9f6627a2ff53fc5ed941bbe06f436b60e8b43f61ebc601f2fffb"
+    }
+  },
+  "provisional": {
+    "issued": true,
+    "days": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"],
+    "note": "",
+    "weather": "ECMWF IFS, hourly (Open-Meteo archive, model ecmwf_ifs), at the three ERA5-Land points; corrected by hour of day towards ERA5-Land",
+    "ifs_file_written": "2026-12-27 06:27:24",
+    "era5_last_hour_utc": "2026-12-22 06:00",
+    "ifs_last_hour_utc": "2026-12-27 23:00",
+    "ifs_hours_used": 136,
+    "correction": {
+      "first_day": "2026-12-08",
+      "last_day": "2026-12-21",
+      "by_hour_utc": [
+        {
+          "hour": 0,
+          "dt": 1.14554761904764,
+          "dd": 1.86423023809526,
+          "dw": 0.229622890425071
+        },
+        {
+          "hour": 1,
+          "dt": 1.27075619047621,
+          "dd": 2.00859142857145,
+          "dw": 0.257149198263476
+        },
+        {
+          "hour": 2,
+          "dt": 1.30981619047622,
+          "dd": 2.12021571428573,
+          "dw": 0.238501713653132
+        },
+        {
+          "hour": 3,
+          "dt": 1.20600000000003,
+          "dd": 2.14597285714288,
+          "dw": 0.189108574628413
+        },
+        {
+          "hour": 4,
+          "dt": 1.11234976190478,
+          "dd": 2.14929976190479,
+          "dw": 0.170215019722286
+        },
+        {
+          "hour": 5,
+          "dt": 1.12088761904764,
+          "dd": 2.13558690476193,
+          "dw": 0.23362215356675
+        },
+        {
+          "hour": 6,
+          "dt": 1.26670404761907,
+          "dd": 2.16169690476193,
+          "dw": 0.164711662926331
+        },
+        {
+          "hour": 7,
+          "dt": 1.4856173809524,
+          "dd": 2.06595476190478,
+          "dw": 0.264082722071687
+        },
+        {
+          "hour": 8,
+          "dt": 1.10188214285716,
+          "dd": 2.0459673809524,
+          "dw": 0.0978956105088465
+        },
+        {
+          "hour": 9,
+          "dt": 0.385629047619067,
+          "dd": 2.15437285714287,
+          "dw": -0.0306844895719584
+        },
+        {
+          "hour": 10,
+          "dt": -0.198905952380924,
+          "dd": 2.11297714285717,
+          "dw": 0.351781064258553
+        },
+        {
+          "hour": 11,
+          "dt": -0.861878333333306,
+          "dd": 1.85678500000002,
+          "dw": 0.53679535079781
+        },
+        {
+          "hour": 12,
+          "dt": -1.5113445238095,
+          "dd": 0.962176666666688,
+          "dw": 0.432975270914672
+        },
+        {
+          "hour": 13,
+          "dt": -1.47068976190475,
+          "dd": 0.879257857142878,
+          "dw": 0.254556600290046
+        },
+        {
+          "hour": 14,
+          "dt": -1.34219380952378,
+          "dd": 0.782886428571452,
+          "dw": 0.0699090498927742
+        },
+        {
+          "hour": 15,
+          "dt": -1.06850999999998,
+          "dd": 0.515661428571453,
+          "dw": 0.0995993262767264
+        },
+        {
+          "hour": 16,
+          "dt": -0.410230476190462,
+          "dd": 0.353369761904788,
+          "dw": 0.293700048271068
+        },
+        {
+          "hour": 17,
+          "dt": -0.0196145238094937,
+          "dd": 0.49784214285717,
+          "dw": 0.365810656461974
+        },
+        {
+          "hour": 18,
+          "dt": 0.0513430952381128,
+          "dd": 0.817759761904781,
+          "dw": 0.375425966471772
+        },
+        {
+          "hour": 19,
+          "dt": 0.0709738095238269,
+          "dd": 1.16340452380955,
+          "dw": 0.441117691395248
+        },
+        {
+          "hour": 20,
+          "dt": 0.385828333333351,
+          "dd": 1.59306904761907,
+          "dw": 0.44510830348857
+        },
+        {
+          "hour": 21,
+          "dt": 0.85975476190478,
+          "dd": 1.81743380952383,
+          "dw": 0.53503510948814
+        },
+        {
+          "hour": 22,
+          "dt": 1.17469357142859,
+          "dd": 1.88342880952383,
+          "dw": 0.458962511127121
+        },
+        {
+          "hour": 23,
+          "dt": 1.12229119047621,
+          "dd": 1.87803809523812,
+          "dw": 0.415388214395276
+        }
+      ]
+    },
+    "check": [
+      {
+        "date": "2026-12-19",
+        "issued": 0.0797991169922727,
+        "recomputed": 0.0797991169922727,
+        "rel_diff": 0
+      },
+      {
+        "date": "2026-12-20",
+        "issued": 0.0641606782280262,
+        "recomputed": 0.0641606782280262,
+        "rel_diff": 0
+      }
+    ],
+    "signal": [
+      {
+        "date": "2026-12-22",
+        "st_hr_total_pp": 0.0537863476921949
+      },
+      {
+        "date": "2026-12-23",
+        "st_hr_total_pp": 0.053138919903861
+      },
+      {
+        "date": "2026-12-24",
+        "st_hr_total_pp": 0.0645597458226682
+      },
+      {
+        "date": "2026-12-25",
+        "st_hr_total_pp": 0.130746655502692
+      },
+      {
+        "date": "2026-12-26",
+        "st_hr_total_pp": 0.0860279236212382
+      },
+      {
+        "date": "2026-12-27",
+        "st_hr_total_pp": 0.0449368562197984
+      }
+    ]
+  },
+  "hourly": {
+    "issued": true,
+    "days": ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"],
+    "note": "",
+    "weather": "ECMWF IFS, hourly, at the three ERA5-Land points (Open-Meteo: the archive to the end of the day of the run, then the forecast API), corrected by hour of day towards ERA5-Land",
+    "measure": "the expected catch of Aedes albopictus females by one smart trap in an hour (the average trap)",
+    "forecast_file_written": "2026-12-27 06:27:25",
+    "forecast_hours_used": 145,
+    "overlap_with_archive": {
+      "hours": 48,
+      "t": 0,
+      "d": 0,
+      "w": 0
+    },
+    "draws": 200
+  },
+  "models": {
+    "smart_traps": {
+      "kind": "INLA",
+      "mlik": -41430.0312243953,
+      "fixed": [
+        {
+          "term": "(Intercept)",
+          "mean": -6.46247392792213,
+          "sd": 0.329434718586674
+        },
+        {
+          "term": "wind_z",
+          "mean": -0.102010699765577,
+          "sd": 0.0121713036521914
+        },
+        {
+          "term": "rh_dm_z",
+          "mean": -0.102763090915302,
+          "sd": 0.0120428734616979
+        },
+        {
+          "term": "rh_monthly_z",
+          "mean": 0.261088592603824,
+          "sd": 0.0157578817173487
+        }
+      ],
+      "hyper": [
+        {
+          "term": "size for the nbinomial observations (1/overdispersion)",
+          "mean": 1.31831942592037,
+          "sd": 0.0524824919913656
+        },
+        {
+          "term": "Precision for temp_grp",
+          "mean": 3.03261489502628,
+          "sd": 1.58630216595571
+        },
+        {
+          "term": "Precision for zt_grp",
+          "mean": 0.204808834643624,
+          "sd": 0.0509006539467411
+        },
+        {
+          "term": "Precision for woy",
+          "mean": 0.494984502946192,
+          "sd": 0.166030313603797
+        },
+        {
+          "term": "Precision for trap_idx",
+          "mean": 1.32794970794712,
+          "sd": 0.680968214866923
+        },
+        {
+          "term": "Precision for ty_idx",
+          "mean": 1.40274463500597,
+          "sd": 0.418961864947728
+        }
+      ],
+      "waic": 81936.0940253401
+    },
+    "presence": {
+      "kind": "INLA",
+      "mlik": -1874.96785742619,
+      "fixed": [
+        {
+          "term": "(Intercept)",
+          "mean": -3.51937770351072,
+          "sd": 0.313247983518855
+        },
+        {
+          "term": "st_z",
+          "mean": 0.781698183292022,
+          "sd": 0.0430794555982169
+        },
+        {
+          "term": "dgr_z",
+          "mean": -0.320372034006433,
+          "sd": 0.111129356098482
+        }
+      ],
+      "hyper": [
+        {
+          "term": "Precision for code_2018",
+          "mean": 1.20571111792869,
+          "sd": 0.647168124007033
+        },
+        {
+          "term": "Precision for node1",
+          "mean": 0.503833287819529,
+          "sd": 0.0837712579094218
+        },
+        {
+          "term": "Phi for node1",
+          "mean": 0.556118763580821,
+          "sd": 0.137253478760483
+        },
+        {
+          "term": "Precision for yr1",
+          "mean": 3.38915881247644,
+          "sd": 1.58255092623425
+        },
+        {
+          "term": "Precision for kidx",
+          "mean": 3.07445443027422,
+          "sd": 1.21891047622674
+        }
+      ],
+      "waic": 4486.76379119056
+    },
+    "counts": {
+      "kind": "brms",
+      "nobs": 2079,
+      "fixed": [
+        {
+          "term": "Intercept",
+          "mean": 1.33232704925,
+          "sd": 0.152827811374335
+        },
+        {
+          "term": "shape_Intercept",
+          "mean": 1.098666023,
+          "sd": 0.178540050820487
+        },
+        {
+          "term": "zi_Intercept",
+          "mean": -2.34709724625,
+          "sd": 0.155996014319565
+        },
+        {
+          "term": "trapping_effort_z",
+          "mean": 0.586000559875,
+          "sd": 0.04249122873144
+        },
+        {
+          "term": "trapping_effort_z2",
+          "mean": -0.0474381363,
+          "sd": 0.00633601125858717
+        },
+        {
+          "term": "zi_st_log_z",
+          "mean": -1.47025035625,
+          "sd": 0.103594064397329
+        },
+        {
+          "term": "memean_ma_eta_zmean_ma_eta_sd_z",
+          "mean": 1.191338942625,
+          "sd": 0.0830445017837719
+        }
+      ],
+      "rhat_max": 1.01247714586654,
+      "divergent": 0,
+      "cap": {
+        "prob": 0.99,
+        "per_trap_day_mean": 22.0959027686284,
+        "per_trap_day_q05": 14.8108787825115,
+        "per_trap_day_q95": 31.4409780664424
+      }
+    }
+  },
+  "software": {
+    "R": "R version 4.5.2 (2025-10-31)",
+    "INLA": "24.12.11",
+    "brms": "2.22.0",
+    "cmdstanr": "0.8.1",
+    "targets": "1.11.3",
+    "data.table": "1.18.2.1"
+  }
+}
