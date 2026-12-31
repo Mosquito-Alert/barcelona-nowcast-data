@@ -8,7 +8,7 @@ every morning. The site's own code is in
 [Mosquito-Alert/barcelona-nowcast](https://github.com/Mosquito-Alert/barcelona-nowcast).
 
 The estimates come from the models of the article *Nowcasting, Hindcasting, and Forecasting Urban Vector
-Mosquitoes for Public Health Decision-Making* (Palmer et al., submitted), run every morning on the newest data:
+Mosquitoes for Public Health Decision-Making* (Palmer et al., [preprint](https://doi.org/10.64898/2026.12.19.775505)), run every morning on the newest data:
 the counts of Internet-connected smart traps, the citizen-science reports of Mosquito Alert, and the ERA5-Land
 weather record. Collections from BG-Sentinel traps (2018, and 2020 to 2025) calibrate the expected catch. The
 estimates end about six days before the day they are published, as the weather record does. The days after
@@ -84,5 +84,5 @@ open data.
 ## How to cite
 
 Palmer JRB, Eritja R, Sanpera-Calbet I, Montalvo T, Encarnação J, Michaelakis A, Molina I, Bartumeus F.
-Nowcasting, Hindcasting, and Forecasting Urban Vector Mosquitoes for Public Health Decision-Making. Submitted.
+Nowcasting, Hindcasting, and Forecasting Urban Vector Mosquitoes for Public Health Decision-Making. Preprint, bioRxiv: [doi:10.64898/2026.12.19.775505](https://doi.org/10.64898/2026.12.19.775505).
 Code: [doi:10.5281/zenodo.24609858](https://doi.org/10.5281/zenodo.24609858).
